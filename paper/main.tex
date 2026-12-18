@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153D55}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdfauthor={Yi Lu},pdftitle={Girth and Algebraic Connectivity in Regular Networks}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\proofbox}{\hfill\(\square\)}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi.org/#1}}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\noindent{\small\sffamily\color{ink} SPECTRAL GRAPH THEORY \hfill VERSION 1 \quad 18 DECEMBER 2026}
+\par\noindent{\color{ink}\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\LARGE\bfseries Girth and Algebraic Connectivity\\[4pt] in Regular Networks}\\[8pt]
+{\large Yi Lu}\quad{\small\href{https://orcid.org/0009-0009-0538-2902}{ORCID 0009-0009-0538-2902}}
+\quad{\small\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{center}
+\begin{abstract}
+For infinitely many orders and degrees, every regular graph maximizing
+algebraic connectivity contains a triangle, although connected graphs of
+girth four exist with the same parameters. Specifically, let \(n=15t\)
+and \(d=6(t-s)\), where \(t\) is positive and odd and \(0\le 12s\le t\)
+with \(s\) integral. A graph of girth three attains \(5d/6\), whereas
+every triangle-free graph has algebraic connectivity at most \(118d/143\).
+This gives quantitative counterexamples to two conjectures of Exoo, Kolokolnikov, Janssen and Salamon.
+The upper bound uses a vector assigned to each vertex according to its
+neighbors on a pentagon. We also give a separate example on 21 vertices.
+\end{abstract}
+
+\heading{1\quad The optimization problem}
+For a finite simple undirected \(d\)-regular graph \(G\) of order \(n\), write
+\(A\) for its adjacency matrix and \(\theta_2\) for the second largest
+eigenvalue of \(A\), counting multiplicity. The algebraic connectivity
+\(\alpha(G)\) is the second smallest eigenvalue of \(L=dI-A\), hence
+\(\alpha(G)=d-\theta_2\). For the consensus dynamics
+\(\dot z=-Lz\) on a connected graph, diagonalization gives the worst-case
+decay factor \(e^{-\alpha(G)\tau}\) on \(\one^\perp\) at time \(\tau\ge0\).
+Fixing \(n,d\) fixes the communication budget at each vertex.
+
+Let \(g(G)\) be the length of a shortest cycle, and \(f(g;d,n)\)
+the maximum of \(\alpha(G)\) at the indicated girth, degree and order,
+when feasible. Motivated by data for cubic and quartic graphs,
+Exoo et al.~\cite[Conjectures 7 and 8]{exoo} proposed that maximizing
+\(\alpha\) gives maximum girth and that \(f\) increases with \(g\).
+These are Conjectures 6.1 and 6.2 in their preprint.
+The distinction between strict and weak monotonicity will be immaterial.
+
+\begin{theorem}\label{thm:main}
+Let \(t\) be a positive odd integer, \(s\) a nonnegative integer with
+\(12s\le t\), \(n=15t\) and \(d=6(t-s)\). At these parameters
+there are connected graphs of girths three and four, and
+\[
+ f(3;d,n)\ \ge\ \frac56 d
+ \quad\text{while}\quad
+ \max_{g\ge4\ {\rm feasible}} f(g;d,n)\ \le\ \frac{118}{143}d.
+\]
+Thus restricting the search to maximum girth loses at least \(7d/858\)
+in algebraic connectivity. Every maximizer contains a triangle.
+\end{theorem}
+
+\noindent The result holds with or without a connectedness requirement.
+
+\lead{What follows from earlier work.}
+For \((n,d)=(15,6),(21,8)\), the qualitative reversals already follow
+by combining known results. Cioab\u{a} et al.~\cite[Theorem 3.2(5),(7)]{cknv}
+give graphs with \(\theta_2\le1\) in both cases, including the Kneser
+graph below at order 15 among several possibilities.
+Koledin and Stani\'c~\cite[Theorem 2 and Table 1]{ks} exclude
+\(\theta_2\le\sqrt2\) for connected triangle-free competitors at these
+odd orders. Disconnected graphs have \(\alpha=0\). Girth four is feasible
+by~\cite[proof of Theorem 8]{cjk}. Our aim is a uniform quantitative
+bound over a growing range of degrees and orders. For an algorithmic
+approach to finding optimizers see~\cite{dfs}.
+
+\newpage
+\heading{2\quad A bound from a pentagon}
+The idea is to test the adjacency matrix with five centered coordinates.
+A vertex seeing two points of a pentagon has one of five possible
+positions. The pentagon controls the fraction of vertices left over,
+and a second set of vectors controls the cost of centering.
+
+\begin{lemma}\label{lem:pent}
+Suppose \(G\) is triangle-free of odd order \(n\) and regular of positive
+degree \(d\). Put \(q=2-5d/n\). For each pair \((Q,\lambda)\) below, \(0\le q\le Q\)
+implies \(\theta_2(G)\ge \lambda d\).
+\[
+ (Q,\lambda)=(1/6,25/143)\quad\text{or}\quad (2/21,1/4).
+\]
+\end{lemma}
+\noindent\textit{Proof.}
+The graph cannot be bipartite, since counting edges from the two sides
+would give equal part sizes. Also \(d\ge 11n/30>2n/7\). The odd-cycle
+theorem of Andr\'asfai, Erd\H{o}s and S\'os~\cite{aes}, in the form
+of~\cite[Theorem 4]{cjk} with \(\ell=3\), gives an odd cycle of length at
+most five. It must be an induced pentagon \(c_0,\ldots,c_4\).
+Use indices modulo five.
+
+For a vertex \(z\) put \(M_z=\{i:z\sim c_i\}\) and
+\(\delta_z=2-|M_z|\). The set \(M_z\) is independent on the pentagon.
+It is empty, a singleton, or a pair \(\{i-1,i+1\}\).
+For a uniform vertex, \(\Pr(i\in M_z)=d/n\), so \(\E\delta_z=q\).
+
+Let \(v_i\) be the left cyclic shift by \(i\) of \((6,2,-5,-5,2)\).
+Put \(w_i=v_{i-1}+v_i+v_{i+1}\). Directly,
+\[
+ \sum_i w_i=0,\quad w_{i-1}+w_{i+1}=v_i,\quad
+ \|v_i\|^2=94,\quad v_i\cdot v_{i+1}=29,\quad \|w_i\|^2=246 .
+\]
+Set \(x_z=v_i\) when \(M_z=\{i-1,i+1\}\) and \(x_z=0\) otherwise.
+To control its mean, set \(y_z=x_z-\sum_{i\in M_z} w_i\).
+Only singleton sets have nonzero \(y_z\). Hence
+\[
+ \mu:=\E x_z=\E y_z,\qquad
+ \|\mu\|^2\le 246 q^2,                                      \tag{1}
+\]
+since \(y_z\cdot y_{z'}\le246\delta_z\delta_{z'}\) for independent draws.
+
+For adjacent \(z,z'\), the sets \(M_z,M_{z'}\) are disjoint.
+If both are pairs, their indices are consecutive. With
+\(a=29-94\lambda\) and \(b=29-47\lambda>0\), it follows that
+\[
+ x_z\cdot x_{z'}-\tfrac{\lambda}{2}(\|x_z\|^2+\|x_{z'}\|^2)
+ \ \ge\ a-b(\delta_z+\delta_{z'}).                         \tag{2}
+\]
+Indeed the two-pair case is equality. With one pair the left side is
+\(-47\lambda=a-b\), and with no pair it is zero and \(a-2b=-29\).
+
+Both ends of a uniform oriented edge have uniform vertex law.
+Writing \(\E_e\) for this edge average, (1) and (2) give
+\begin{align*}
+ &\E_e[(x_z-\mu)\cdot(x_{z'}-\mu)]-\lambda\E\|x_z-\mu\|^2\\
+ &\qquad=\E_e[x_z\cdot x_{z'}]-\lambda\E\|x_z\|^2-(1-\lambda)\|\mu\|^2\\
+ &\qquad\ge a-2bq-246(1-\lambda)q^2
+ \ \ge\ a-2bQ-246(1-\lambda)Q^2\ \ge\ 0 .
+\end{align*}
+The last expression is respectively \(0\) and \(53/98\).
+The variance is positive since \(x_{c_i}=v_i\). For each centered
+coordinate \(h\), \(\E_e h_z h_{z'}=h^\top A h/(nd)\le
+(\theta_2/d)\E h_z^2\). Summing over coordinates proves the lemma.\proofbox
+
+\newpage
+\heading{3\quad Two graphs at each order and degree}
+\noindent\textit{Proof of Theorem~\ref{thm:main}.}
+Here \(n\) is odd and \(q=2s/t\le 1/6\). Lemma~\ref{lem:pent} gives
+\(\alpha\le(1-25/143)d\) for every triangle-free graph.
+It remains to realize both girths and the larger value of \(\alpha\).
+
+\lead{Two base graphs.}
+Let \(K\) be the Kneser graph on the 15 two-element subsets of
+\(\{1,\ldots,6\}\), with disjointness as adjacency. Let \(B\) be a
+pentagon with each vertex replaced by three independent vertices and
+each edge replaced by a complete bipartite graph between the two triples.
+This is the \(x=3,y=0\) case of~\cite[proof of Theorem 8]{cjk}.
+Both bases are connected and 6-regular. A partition into three pairs gives
+a triangle in \(K\). In \(B\), projection to the pentagon rules out a
+triangle, and two consecutive triples contain a 4-cycle.
+
+Write \(A_K\) for the first adjacency matrix and \(J\) for an all-ones
+matrix of the required size. Two distinct pairs have one common neighbor
+if disjoint and three otherwise. Consequently
+\[
+ A_K^2+2A_K-3I=3J .
+\]
+On \(\one^\perp\) the roots are \(1,-3\), with multiplicities \(9,5\)
+by the zero trace of \(A_K\). This also explains the value
+\(\alpha(K)=5\) used in the order-15 comparison.
+
+\lead{A common factor.}
+On residues modulo \(t\), with representatives \(0,\ldots,t-1\), define
+\[
+ R_{ij}=\mathbf 1_{\{(i+j)\bmod t<s\}},\qquad H=J-R,\qquad h=t-s.
+\]
+Each residue \(a<s\) contributes one symmetric permutation matrix to
+\(R\), from \(j\mapsto a-j\). The supports are disjoint.
+Thus \(H\) is symmetric and binary with row sum \(h\). It has
+\(H_{ss}=1\) since \(s\le2s<t\). Every two rows have at least
+\(t-2s>0\) common ones, so \(H^2\) is entrywise positive. On
+\(\one^\perp\) we have \(H=-R\), with operator norm at most \(s\).
+
+\lead{Products.}
+For \(D=K,B\), use \(A_D\otimes H\) as adjacency matrix. The zero
+diagonal of \(A_D\) ensures simplicity, and the order and degree are
+\(15t,6h\). Any two vertices in the same fiber over a base vertex
+can be joined through a neighboring fiber because \(H^2>0\) entrywise.
+The slice with second coordinate \(s\) contains the base, proving
+connectivity and preserving its displayed cycles. Projection of a
+triangle would be a triangle, so the product over \(B\) has girth four.
+
+For the product over \(K\), the subspace with constant second factor
+has adjacency eigenvalues \(6h,h,-3h\). On its orthogonal complement
+the absolute eigenvalues are at most \(6s<h\), by the tensor product
+eigenvalue rule and regularity of \(K\). Hence \(\theta_2=h\) and
+\(\alpha=5h=5d/6\). Subtraction gives \(5/6-118/143=7/858>0\).\proofbox
+
+\lead{Effect on consensus.}
+For the same number of agents and neighbors, the first product admits
+a strictly faster worst-case decay of disagreement than any triangle-free
+topology. Some values are shown below. The last column is an upper bound
+and need not be attained.
+\begin{center}
+\begin{tabular}{rrrrcc}
+\toprule
+\(t\)&\(s\)&\(n\)&\(d\)& Girth three, achieved & Triangle-free ceiling\\
+\midrule
+1&0&15&6&5&\(708/143\)\\
+13&0&195&78&65&\(708/11\)\\
+13&1&195&72&60&\(8496/143\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\heading{4\quad A 21-vertex comparison}
+The following example has order outside the family of
+Theorem~\ref{thm:main}. Known examples reach at least 7 by~\cite[Theorem 3.2(7)]{cknv}.
+Here we give a direct circulant certificate and sharpen the triangle-free bound.
+
+\begin{proposition}\label{prop:21}
+For \(n=21\) and \(d=8\), connected graphs of girths three and four
+exist, \(f(3;8,21)>31/5\), and every triangle-free competitor has
+\(\alpha\le 6\).
+\end{proposition}
+\noindent\textit{Proof.}
+We have \(q=2/21\), so the lemma gives \(\theta_2\ge2\) for triangle-free
+graphs. Using \(x=4,y=1\) in~\cite[proof of Theorem 8]{cjk},
+take five independent sets of sizes
+\(5,5,4,3,4\) in cyclic order. Join consecutive sets completely and
+remove a perfect matching between the two sets of size five.
+The resulting graph is connected and 8-regular. It projects to a
+pentagon and contains a complete bipartite subgraph with parts of sizes
+four and three.
+
+For the other direction, take the circulant on \(\mathbb Z/21\mathbb Z\)
+with steps \(\pm2,\pm7,\pm8,\pm10\). Step 2 gives connectivity,
+and \(0,7,14\) form a triangle. Its adjacency matrix \(A\) satisfies
+\[
+ (A+4I)(A-I)(A^2+A-5I)=268J.
+\]
+To verify this by cyclic convolution, write \(p=\sum_{j\in\{2,7,8,10\}}
+(X^j+X^{21-j})\). Modulo \(X^{21}-1\), the coefficients in degrees
+\(0,\ldots,10\) of \(p^2+p-5\) are
+\((3,3,3,4,3,3,4,2,3,4,3)\), and the others follow by reflection.
+Multiplication by \(p^2+3p-4\) gives 268 in every position.
+Thus on \(\one^\perp\) the eigenvalues are at most
+\((\sqrt{21}-1)/2<9/5\). This gives \(\alpha>31/5\).\proofbox
+
+\lead{Scope and verification.}
+The examples address the unrestricted conjectures. They do not resolve the
+cubic or quartic restrictions or determine the general optimum. The checker covers all pentagon types and admissible pairs, scalar bounds, graph identities and both rays of the parameter cone. The proof supplies the reductions.
+
+\lead{Use of AI.}
+OpenAI Codex (GPT-6) generated the argument, manuscript and verification
+code and performed literature searches. Yi Lu specified the research direction. No human has checked and understood the mathematical work at submission.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{aes} B.~Andr\'asfai, P.~Erd\H{o}s and V.~T.~S\'os.
+On the connection between chromatic number, maximal clique and minimal degree of a graph.
+\emph{Discrete Math.} 8 (1974), 205--218. \doi{10.1016/0012-365X(74)90133-2}.
+\bibitem{cjk} S.~Cambie, R.~de Joannis de Verclos and R.~J.~Kang.
+Regular Tur\'an numbers and some Gan--Loh--Sudakov-type problems.
+\emph{J. Graph Theory} 102 (2023), 67--85. \doi{10.1002/jgt.22857}.
+\bibitem{cknv} S.~M.~Cioab\u{a}, J.~H.~Koolen, H.~Nozaki and J.~R.~Vermette.
+Maximizing the order of a regular graph of given valency and second eigenvalue.
+\emph{SIAM J. Discrete Math.} 30 (2016), 1509--1525. \doi{10.1137/15M1030935}.
+\bibitem{exoo} G.~Exoo, T.~Kolokolnikov, J.~Janssen and T.~Salamon.
+Attainable bounds for algebraic connectivity and maximally connected regular graphs.
+\emph{J. Graph Theory} 107 (2024), 522--549. \doi{10.1002/jgt.23146}.
+\href{https://arxiv.org/abs/2307.07308}{arXiv:2307.07308}.
+\bibitem{ks} T.~Koledin and Z.~Stani\'c.
+Regular graphs with small second largest eigenvalue.
+\emph{Appl. Anal. Discrete Math.} 7 (2013), 235--249. \doi{10.2298/AADM130710013K}.
+\bibitem{dfs} M.~Kurahashi, N.~Salaani, T.~Migita and N.~Takahashi.
+Algebraic connectivity maximizing regular graphs: Special case analysis and depth-first search.
+\emph{Concurrency Comput. Pract. Exper.} 37 (2025), e70357. \doi{10.1002/cpe.70357}.
+\end{thebibliography}
+\endgroup
+\end{document}
